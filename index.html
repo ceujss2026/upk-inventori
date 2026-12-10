@@ -1125,47 +1125,45 @@
                 
                 <!-- Lapisan SVG Interaktif Di Atas Pelan 3D (viewBox: 0 0 1024 683) -->
                 <svg id="svg-3d-overlay" viewBox="0 0 1024 683" class="absolute inset-0 w-full h-full pointer-events-auto">
-                  <!-- Zon Panas Bilik 3D (Zon Sentuhan & Sorotan Tepat Isometrik) -->
-                  <!-- 1. Bilik Stor & Suis Elektrik (kiri atas - bilik kuning 2D) -->
-                  <rect x="50" y="55" width="210" height="155" rx="4" class="svg-room" fill="#C18C3B" data-room-id="BILIK-STORE" onclick="App.selectMapRoom('BILIK-STORE')" />
+                  <!-- Zon Panas Bilik 3D (Zon Sentuhan & Sorotan Tepat Mengikut Pelan 3D 1024x683) -->
+                  <!-- 1. Bilik Stor & Suis Elektrik (kiri atas) -->
+                  <rect x="170" y="78" width="195" height="125" rx="4" class="svg-room" fill="#C18C3B" data-room-id="BILIK-STORE" onclick="App.selectMapRoom('BILIK-STORE')" />
 
                   <!-- 2. Dapur & Pantri (kiri tengah - bawah Store) -->
-                  <rect x="50" y="210" width="210" height="110" rx="4" class="svg-room" fill="#0F3E5D" data-room-id="BILIK-KITCHEN" onclick="App.selectMapRoom('BILIK-KITCHEN')" />
+                  <rect x="185" y="203" width="180" height="109" rx="4" class="svg-room" fill="#0F3E5D" data-room-id="BILIK-KITCHEN" onclick="App.selectMapRoom('BILIK-KITCHEN')" />
 
-                  <!-- 3a. Kawasan Kaunter (kiri bawah Store - sebelum Meeting) -->
-                  <rect x="50" y="320" width="210" height="100" rx="4" class="svg-room" fill="#0EA5E9" data-room-id="BILIK-COUNTER" onclick="App.selectMapRoom('BILIK-COUNTER')" />
+                  <!-- 3a. Kawasan Kaunter (kiri bawah Kitchen) -->
+                  <rect x="188" y="312" width="177" height="118" rx="4" class="svg-room" fill="#0EA5E9" data-room-id="BILIK-COUNTER" onclick="App.selectMapRoom('BILIK-COUNTER')" />
 
                   <!-- 3b. Dewan Mesyuarat (kiri bawah melengkung) -->
-                  <path d="M 45 420 L 285 420 L 285 585 Q 165 650 45 585 Z" class="svg-room" fill="#10B981" data-room-id="BILIK-MEETING" onclick="App.selectMapRoom('BILIK-MEETING')" />
+                  <path d="M 188 430 L 368 430 L 368 575 Q 278 635 188 575 Z" class="svg-room" fill="#10B981" data-room-id="BILIK-MEETING" onclick="App.selectMapRoom('BILIK-MEETING')" />
 
-                  <!-- 4b. Stor Koridor — tidak kelihatan pada pelan 3D -->
+                  <!-- 5. Bilik E / Room Top (sayap utara kanan atas) -->
+                  <rect x="435" y="18" width="80" height="132" rx="4" class="svg-room" fill="#0F3E5D" data-room-id="BILIK-ROOM-TOP" onclick="App.selectMapRoom('BILIK-ROOM-TOP')" />
 
-                  <!-- 5. Bilik E / Room Top (atas tengah - dua tingkat/tangga) -->
-                  <rect x="295" y="30" width="195" height="210" rx="4" class="svg-room" fill="#0F3E5D" data-room-id="BILIK-ROOM-TOP" onclick="App.selectMapRoom('BILIK-ROOM-TOP')" />
+                  <!-- 6. Ruang Terbuka / Outdoor (sayap utara bawah) -->
+                  <rect x="368" y="150" width="147" height="162" rx="4" class="svg-room" fill="#10B981" data-room-id="BILIK-OUTDOOR" onclick="App.selectMapRoom('BILIK-OUTDOOR')" />
 
-                  <!-- 6. Ruang Terbuka / Outdoor (hijau tengah) -->
-                  <rect x="295" y="240" width="195" height="120" rx="4" class="svg-room" fill="#10B981" data-room-id="BILIK-OUTDOOR" onclick="App.selectMapRoom('BILIK-OUTDOOR')" />
+                  <!-- 8. Bilik A (baris tengah, sebelah tandas tengah) -->
+                  <rect x="486" y="312" width="108" height="76" rx="4" class="svg-room" fill="#EF4444" data-room-id="BILIK-ROOM-A" onclick="App.selectMapRoom('BILIK-ROOM-A')" />
 
-                  <!-- 8. Bilik A (1st office, baris kanan atas) -->
-                  <rect x="490" y="330" width="130" height="90" rx="4" class="svg-room" fill="#EF4444" data-room-id="BILIK-ROOM-A" onclick="App.selectMapRoom('BILIK-ROOM-A')" />
+                  <!-- 9. Bilik B (baris tengah, sebelah Bilik A) -->
+                  <rect x="594" y="312" width="105" height="76" rx="4" class="svg-room" fill="#0284C7" data-room-id="BILIK-ROOM-B" onclick="App.selectMapRoom('BILIK-ROOM-B')" />
 
-                  <!-- 9. Bilik B (2nd office) -->
-                  <rect x="620" y="330" width="125" height="90" rx="4" class="svg-room" fill="#0284C7" data-room-id="BILIK-ROOM-B" onclick="App.selectMapRoom('BILIK-ROOM-B')" />
+                  <!-- 11. Almari Masuk / Walk-in Closet (baris tengah kanan sekali) -->
+                  <rect x="750" y="312" width="74" height="76" rx="3" class="svg-room" fill="#D97706" data-room-id="ALMARI-MASUK" onclick="App.selectMapRoom('ALMARI-MASUK')" />
 
-                  <!-- 10b. Bilik C kecil (3rd office kanan) -->
-                  <rect x="745" y="330" width="100" height="90" rx="4" class="svg-room" fill="#8B5CF6" data-room-id="BILIK-ROOM-C" onclick="App.selectMapRoom('BILIK-ROOM-C')" />
-
-                  <!-- 11. Almari Masuk (kanan atas, bilik kecil kuning) -->
-                  <rect x="845" y="330" width="135" height="90" rx="3" class="svg-room" fill="#D97706" data-room-id="ALMARI-MASUK" onclick="App.selectMapRoom('ALMARI-MASUK')" />
-
-                  <!-- 11b. Laluan Koridor (strip mendatar tengah) -->
-                  <rect x="290" y="420" width="690" height="55" class="svg-room" fill="#94A3B8" data-room-id="BILIK-WALKWAY" onclick="App.selectMapRoom('BILIK-WALKWAY')" />
+                  <!-- 11b. Laluan Koridor (koridor mendatar tengah + ruang masuk kiri) -->
+                  <rect x="365" y="388" width="309" height="60" rx="3" class="svg-room" fill="#94A3B8" data-room-id="BILIK-WALKWAY" onclick="App.selectMapRoom('BILIK-WALKWAY')" />
 
                   <!-- 12. Bilik C (bawah tengah - melengkung, kaunseling) -->
-                  <path d="M 290 475 L 490 475 L 490 600 Q 390 660 290 600 Z" class="svg-room" fill="#8B5CF6" data-room-id="BILIK-ROOM-C" onclick="App.selectMapRoom('BILIK-ROOM-C')" />
+                  <path d="M 374 448 L 492 448 L 492 572 Q 433 625 374 572 Z" class="svg-room" fill="#8B5CF6" data-room-id="BILIK-ROOM-C" onclick="App.selectMapRoom('BILIK-ROOM-C')" />
 
-                  <!-- 14. Bilik D (besar kanan bawah) -->
-                  <rect x="490" y="475" width="490" height="195" rx="4" class="svg-room" fill="#0F3E5D" data-room-id="BILIK-ROOM-D" onclick="App.selectMapRoom('BILIK-ROOM-D')" />
+                  <!-- 4b. Stor Koridor (bawah tengah antara dua tandas) -->
+                  <rect x="542" y="448" width="72" height="128" rx="3" class="svg-room" fill="#D97706" data-room-id="STORE-KORIDOR" onclick="App.selectMapRoom('STORE-KORIDOR')" />
+
+                  <!-- 14. Bilik D (besar kanan bawah + balkoni hijau) -->
+                  <path d="M 674 388 L 824 388 L 824 573 Q 749 635 674 573 Z" class="svg-room" fill="#0F3E5D" data-room-id="BILIK-ROOM-D" onclick="App.selectMapRoom('BILIK-ROOM-D')" />
                   
                   <!-- Kumpulan Penanda Aset Dinamik Pada Pelan 3D -->
                   <g id="map3d-asset-markers">
