@@ -1519,17 +1519,15 @@ const App = (function () {
   }
 
   function renderMapMarkers(filterKeyword = '') {
-    const container2D = document.getElementById('map-asset-markers');
     const container3D = document.getElementById('map3d-asset-markers');
     // Penanda titik hijau dimatikan mengikut arahan: fokus visual pada sorotan bilik sahaja
-    if (container2D) container2D.innerHTML = '';
     if (container3D) container3D.innerHTML = '';
   }
 
   function selectMapRoom(roomId) {
     _selectedMapRoom = roomId;
 
-    // Padamkan kelas aktif pada semua bilik (2D dan 3D)
+    // Padamkan kelas aktif pada semua bilik 3D
     document.querySelectorAll('.svg-room').forEach(el => el.classList.remove('active-room'));
 
     // Aktifkan bilik yang dipilih
@@ -1700,53 +1698,15 @@ const App = (function () {
   }
 
   function setPelanMode(mode) {
-    _pelanMode = mode;
+    _pelanMode = '3d';
     const v3d = document.getElementById('pelan-3d-viewport');
-    const svgView = document.getElementById('pelan-svg-viewport');
-    const srcView = document.getElementById('pelan-source-viewport');
-    const btn3d = document.getElementById('btn-pelan-mode-3d');
-    const btnSvg = document.getElementById('btn-pelan-mode-svg');
-    const btnSrc = document.getElementById('btn-pelan-mode-source');
-
-    [v3d, svgView, srcView].forEach(v => { if (v) v.classList.add('hidden'); });
-    [btn3d, btnSvg, btnSrc].forEach(b => { 
-      if (b) {
-        b.classList.remove('bg-white', 'text-upk-navy', 'shadow-sm');
-        b.classList.add('text-slate-600');
-      }
-    });
-
-    if (mode === '3d') {
-      if (v3d) v3d.classList.remove('hidden');
-      if (btn3d) {
-        btn3d.classList.add('bg-white', 'text-upk-navy', 'shadow-sm');
-        btn3d.classList.remove('text-slate-600');
-      }
-    } else if (mode === 'svg') {
-      if (svgView) svgView.classList.remove('hidden');
-      if (btnSvg) {
-        btnSvg.classList.add('bg-white', 'text-upk-navy', 'shadow-sm');
-        btnSvg.classList.remove('text-slate-600');
-      }
-    } else {
-      if (srcView) srcView.classList.remove('hidden');
-      if (btnSrc) {
-        btnSrc.classList.add('bg-white', 'text-upk-navy', 'shadow-sm');
-        btnSrc.classList.remove('text-slate-600');
-      }
-    }
+    if (v3d) v3d.classList.remove('hidden');
     closeAssetPopover();
   }
 
   function zoomMap(factor) {
     _mapZoom = Math.max(0.6, Math.min(2.5, _mapZoom * factor));
-    const svg = document.getElementById('svg-upk-floor-plan');
     const box3d = document.querySelector('#pelan-3d-viewport > div');
-    if (svg) {
-      svg.style.transform = `scale(${_mapZoom})`;
-      svg.style.transformOrigin = 'center center';
-      svg.style.transition = 'transform 0.25s ease';
-    }
     if (box3d) {
       box3d.style.transform = `scale(${_mapZoom})`;
       box3d.style.transformOrigin = 'center center';
@@ -1756,9 +1716,7 @@ const App = (function () {
 
   function resetMapZoom() {
     _mapZoom = 1;
-    const svg = document.getElementById('svg-upk-floor-plan');
     const box3d = document.querySelector('#pelan-3d-viewport > div');
-    if (svg) svg.style.transform = 'scale(1)';
     if (box3d) box3d.style.transform = 'scale(1)';
   }
 
@@ -1827,7 +1785,6 @@ const App = (function () {
     const btn = document.getElementById('btn-toggle-coord-inspector');
     const hud = document.getElementById('coord-inspector-hud');
     const svg3d = document.getElementById('svg-3d-overlay');
-    const svg2d = document.getElementById('svg-upk-floor-plan');
 
     if (_isCoordInspectorActive) {
       if (btn) {
@@ -1836,7 +1793,6 @@ const App = (function () {
       }
       if (hud) hud.classList.remove('hidden');
       if (svg3d) svg3d.style.cursor = 'crosshair';
-      if (svg2d) svg2d.style.cursor = 'crosshair';
       showToast('Pemeriksa Koordinat Diaktifkan! Klik mana-mana titik pada pelan.', 'info');
       initCoordinateInspectorEvents();
     } else {
@@ -1846,7 +1802,6 @@ const App = (function () {
       }
       if (hud) hud.classList.add('hidden');
       if (svg3d) svg3d.style.cursor = '';
-      if (svg2d) svg2d.style.cursor = '';
       clearInspectorMarker();
     }
   }
@@ -1856,31 +1811,24 @@ const App = (function () {
     _coordInspectorEventsAttached = true;
 
     const svg3d = document.getElementById('svg-3d-overlay');
-    const svg2d = document.getElementById('svg-upk-floor-plan');
+    if (!svg3d) return;
 
-    [
-      { el: svg3d, mode: '3d' },
-      { el: svg2d, mode: 'svg' }
-    ].forEach(({ el, mode }) => {
-      if (!el) return;
+    svg3d.addEventListener('mousemove', (e) => {
+      if (!_isCoordInspectorActive) return;
+      const pt = getSvgCoordinates(svg3d, e);
+      if (!pt) return;
+      _lastInspectedCoords = { x: pt.x, y: pt.y, mode: '3d' };
+      updateHudDisplay(pt.x, pt.y);
+    });
 
-      el.addEventListener('mousemove', (e) => {
-        if (!_isCoordInspectorActive) return;
-        const pt = getSvgCoordinates(el, e);
-        if (!pt) return;
-        _lastInspectedCoords = { x: pt.x, y: pt.y, mode };
-        updateHudDisplay(pt.x, pt.y, mode);
-      });
-
-      el.addEventListener('click', (e) => {
-        if (!_isCoordInspectorActive) return;
-        const pt = getSvgCoordinates(el, e);
-        if (!pt) return;
-        _lastInspectedCoords = { x: pt.x, y: pt.y, mode };
-        updateHudDisplay(pt.x, pt.y, mode);
-        renderInspectorTarget(pt.x, pt.y, mode);
-        copyCurrentCoordinate();
-      });
+    svg3d.addEventListener('click', (e) => {
+      if (!_isCoordInspectorActive) return;
+      const pt = getSvgCoordinates(svg3d, e);
+      if (!pt) return;
+      _lastInspectedCoords = { x: pt.x, y: pt.y, mode: '3d' };
+      updateHudDisplay(pt.x, pt.y);
+      renderInspectorTarget(pt.x, pt.y);
+      copyCurrentCoordinate();
     });
   }
 
@@ -1901,24 +1849,22 @@ const App = (function () {
     }
   }
 
-  function updateHudDisplay(x, y, mode) {
+  function updateHudDisplay(x, y) {
     const disp = document.getElementById('hud-coord-display');
     const hint = document.getElementById('hud-room-hint');
     if (disp) {
-      disp.textContent = `X: ${x}, Y: ${y} (${mode === '3d' ? '3D' : '2D'})`;
+      disp.textContent = `X: ${x}, Y: ${y} (3D)`;
     }
     if (hint) {
-      hint.textContent = `Kod: ${mode === '3d' ? 'map3d_x' : 'map_x'}: ${x}, ${mode === '3d' ? 'map3d_y' : 'map_y'}: ${y} (Klik untuk menyalin)`;
+      hint.textContent = `Kod: map3d_x: ${x}, map3d_y: ${y} (Klik untuk menyalin)`;
     }
   }
 
-  function renderInspectorTarget(x, y, mode) {
+  function renderInspectorTarget(x, y) {
     const g3d = document.getElementById('map3d-inspector-marker');
-    const g2d = document.getElementById('map-inspector-marker');
-    const targetG = mode === '3d' ? g3d : g2d;
-    if (!targetG) return;
+    if (!g3d) return;
 
-    targetG.innerHTML = `
+    g3d.innerHTML = `
       <g transform="translate(${x}, ${y})" class="pointer-events-none">
         <circle r="18" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="3,3" opacity="0.95">
           <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
@@ -1934,16 +1880,12 @@ const App = (function () {
 
   function clearInspectorMarker() {
     const g3d = document.getElementById('map3d-inspector-marker');
-    const g2d = document.getElementById('map-inspector-marker');
     if (g3d) g3d.innerHTML = '';
-    if (g2d) g2d.innerHTML = '';
   }
 
   function copyCurrentCoordinate() {
-    const { x, y, mode } = _lastInspectedCoords;
-    const snippet = mode === '3d'
-      ? `map3d_x: ${x}, map3d_y: ${y}`
-      : `map_x: ${x}, map_y: ${y}`;
+    const { x, y } = _lastInspectedCoords;
+    const snippet = `map3d_x: ${x}, map3d_y: ${y}`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(snippet).then(() => {
